@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VDI Content Campaign Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState } = React;
+
+const CampaignUniverse = () => {
+  const [activeView, setActiveView] = useState('ecosystem');
+  const [expandedChannel, setExpandedChannel] = useState(null);
+
+  const stageColors = {
+    awareness: { bg: '#DBEAFE', border: '#3B82F6', text: '#1E40AF' },
+    interest: { bg: '#EDE9FE', border: '#8B5CF6', text: '#5B21B6' },
+    consideration: { bg: '#FEF3C7', border: '#F59E0B', text: '#92400E' },
+    conversion: { bg: '#D1FAE5', border: '#10B981', text: '#065F46' },
+    retention: { bg: '#FCE7F3', border: '#EC4899', text: '#9D174D' }
+  };
+
+  const channelColors = {
+    display: '#EA580C',
+    social: '#2563EB',
+    edm: '#7C3AED',
+    youtube: '#DC2626',
+    website: '#059669',
+    sales: '#0891B2',
+    pr: '#4F46E5',
+    events: '#DB2777'
+  };
+
+  // Sticky note component
+  const Sticky = ({ children, color = '#FEF9C3', small = false, accent = null }) => (
+    <div style={{
+      background: color,
+      padding: small ? '8px 10px' : '12px 14px',
+      borderRadius: '2px',
+      boxShadow: '2px 2px 4px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.05)',
+      fontSize: small ? '11px' : '12px',
+      lineHeight: '1.4',
+      color: '#1F2937',
+      position: 'relative',
+      transform: `rotate(${(Math.random() - 0.5) * 2}deg)`,
+      borderLeft: accent ? `3px solid ${accent}` : 'none'
+    }}>
+      {children}
+    </div>
+  );
+
+  // Section header
+  const SectionHeader = ({ title, color, subtitle }) => (
+    <div style={{ marginBottom: '16px' }}>
+      <h3 style={{ 
+        fontSize: '16px', 
+        fontWeight: '700', 
+        color: color,
+        marginBottom: '4px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px'
+      }}>
+        <span style={{ 
+          width: '12px', 
+          height: '12px', 
+          borderRadius: '50%', 
+          background: color 
+        }} />
+        {title}
+      </h3>
+      {subtitle && <p style={{ fontSize: '12px', color: '#6B7280', margin: 0 }}>{subtitle}</p>}
+    </div>
+  );
+
+  // Connector arrow component
+  const Arrow = ({ direction = 'right', color = '#9CA3AF' }) => (
+    <div style={{ 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      color: color,
+      fontSize: '18px',
+      padding: '4px'
+    }}>
+      {direction === 'right' && '→'}
+      {direction === 'down' && '↓'}
+      {direction === 'loop' && '↻'}
+    </div>
+  );
+
+  return (
+    <div style={{ 
+      fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif",
+      background: '#F8FAFC',
+      minHeight: '100vh',
+      color: '#1F2937'
+    }}>
+      {/* Header */}
+      <div style={{ 
+        background: '#1E293B', 
+        color: '#F8FAFC', 
+        padding: '24px 32px',
+        borderBottom: '4px solid #3B82F6'
+      }}>
+        <h1 style={{ fontSize: '24px', fontWeight: '700', marginBottom: '8px' }}>
+          VDI Content Campaign Universe
+        </h1>
+        <p style={{ fontSize: '14px', color: '#94A3B8', marginBottom: '4px' }}>
+          Core-and-Spoke Content Ecosystem — Full Funnel Deliverables Map
+        </p>
+        <p style={{ fontSize: '12px', color: '#64748B', marginBottom: '16px' }}>
+          Template applicable across all models: D7 · D7E · C10 · C12 · C12E · E12 · E7S — including Mine-Spec, Cat 2/4, TMR NC2/NC5 variations
+        </p>
+        
+        {/* View Toggle */}
+        <div style={{ display: 'flex', gap: '8px' }}>
+          {[
+            { id: 'ecosystem', label: 'Campaign Ecosystem' },
+            { id: 'tracking', label: 'Metrics & Proof Capture' },
+            { id: 'repurpose', label: 'Repurpose Pack' }
+          ].map(view => (
+            <button
+              key={view.id}
+              onClick={() => setActiveView(view.id)}
+              style={{
+                padding: '8px 16px',
+                borderRadius: '6px',
+                border: 'none',
+                background: activeView === view.id ? '#3B82F6' : 'rgba(255,255,255,0.1)',
+                color: activeView === view.id ? '#FFF' : '#94A3B8',
+                cursor: 'pointer',
+                fontSize: '13px',
+                fontWeight: '500'
+              }}
+            >
+              {view.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      <div style={{ padding: '24px 32px' }}>
+        
+        {/* ECOSYSTEM VIEW */}
+        {activeView === 'ecosystem' && (
+          <div>
+            {/* Hero Content Sources */}
+            <div style={{ 
+              background: '#FFF', 
+              borderRadius: '12px', 
+              padding: '24px',
+              marginBottom: '24px',
+              border: '2px solid #E5E7EB'
+            }}>
+              <SectionHeader 
+                title="HERO CONTENT SOURCES" 
+                color="#1E293B"
+                subtitle="Core-and-spoke model: one core investment generates 12+ derivative assets across every channel"
+              />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+                <div style={{ 
+                  background: '#DBEAFE', 
+                  padding: '16px', 
+                  borderRadius: '8px',
+                  border: '2px solid #3B82F6'
+                }}>
+                  <div style={{ fontWeight: '700', fontSize: '14px', color: '#1E40AF', marginBottom: '8px' }}>
+                    🎬 Master Vehicle Handover Video
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#1E40AF' }}>
+                    Per-model walkthrough (chaptered, searchable). Source for all micro-videos, hooks, FAQs, and proof points. Hosted on Vimeo (primary) + YouTube (SEO/ads).
+                  </div>
+                </div>
+                <div style={{ 
+                  background: '#EDE9FE', 
+                  padding: '16px', 
+                  borderRadius: '8px',
+                  border: '2px solid #8B5CF6'
+                }}>
+                  <div style={{ fontWeight: '700', fontSize: '14px', color: '#5B21B6', marginBottom: '8px' }}>
+                    🗣️ Customer Testimonials
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#5B21B6' }}>
+                    Operator stories (3-5 min). Source for case studies, social proof, pull quotes.
+                  </div>
+                </div>
+                <div style={{ 
+                  background: '#FEF3C7', 
+                  padding: '16px', 
+                  borderRadius: '8px',
+                  border: '2px solid #F59E0B'
+                }}>
+                  <div style={{ fontWeight: '700', fontSize: '14px', color: '#92400E', marginBottom: '8px' }}>
+                    📚 Technical Educational
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#92400E' }}>
+                    Webinars, how-tos, spec deep-dives, ZEB education (TCO, depot readiness, range). Source for thought leadership, comparison content.
+                  </div>
+                </div>
+              </div>
+              <div style={{ 
+                marginTop: '16px', 
+                padding: '12px', 
+                background: '#F0FDF4', 
+                borderRadius: '6px',
+                fontSize: '12px',
+                color: '#166534'
+              }}>
+                <strong>Cross-reference rule:</strong> Content at the same funnel stage links horizontally (e.g., [Model] consideration hub links to testimonial case study). 
+                Content across stages flows vertically (awareness hooks → interest hub → consideration proof).
+              </div>
+              <div style={{
+                marginTop: '12px',
+                padding: '12px',
+                background: '#EDE9FE',
+                borderRadius: '6px',
+                fontSize: '12px',
+                color: '#5B21B6'
+              }}>
+                <strong>Distributor / Dealer split:</strong> Product education and brand content lives on the distributor site. Stock, pricing, and local conversion content lives on dealer properties. Marketing creates centrally, distributes via shared services toolkit.
+              </div>
+              <div style={{
+                marginTop: '8px',
+                padding: '12px',
+                background: '#FEF3C7',
+                borderRadius: '6px',
+                fontSize: '12px',
+                color: '#92400E'
+              }}>
+                <strong>Claims discipline:</strong> If we can't prove it, we don't say it. All public claims must be backed by evidence — proof not promises. Requires MD + Sales endorsement.
+              </div>
+            </div>
+
+            {/* Five Stage Funnel with Deliverables */}
+            {[
+              {
+                stage: 'awareness',
+                title: '1. AWARENESS',
+                job: 'Earn attention, signal credibility',
+                metrics: 'CTR, video view rate, reach, cost per view',
+                channels: [
+                  {
+                    name: 'Display Advertising',
+                    color: channelColors.display,
+                    stickies: [
+                      { text: 'Leaderboard (728×90)\n"The handover your drivers will actually watch"', connects: 'Awareness Hub' },
+                      { text: 'MPU (300×250)\n"99% of drivers miss this button"', connects: 'Interest Hub' },
+                      { text: 'Retargeting set\n"Still researching? See what [Operator] said"', connects: 'Consideration Hub' },
+                      { text: 'Native tile\n"What fleet managers wish they knew before buying"', connects: 'Blog article' }
+                    ]
+                  },
+                  {
+                    name: 'Social Media',
+                    color: channelColors.social,
+                    stickies: [
+                      { text: 'TikTok: "Day 1 vs Day 100"\nFumbling controls → smooth operation\n(Relatable humour — adapt per model)', connects: 'Interest Hub' },
+                      { text: 'FB Reel: "The camera that sees around corners"\n15s 360° camera demo\n(Safety hook)', connects: 'Feature video' },
+                      { text: 'LinkedIn: "We filmed a 30-min handover. Here\'s why."\nThought leadership on support\n(Brand positioning)', connects: 'Master video' },
+                      { text: 'FB Carousel: "5 features hiding in plain sight"\nStep-by-step discovery\n(Curiosity)', connects: 'Interest Hub' },
+                      { text: 'Employee advocacy kit\nPre-written posts for team sharing', connects: 'All social' }
+                    ]
+                  },
+                  {
+                    name: 'YouTube',
+                    color: channelColors.youtube,
+                    stickies: [
+                      { text: 'YouTube Short: "The $2 valve that saves $10K"\n45s emergency door feature\n(Problem/solution hook)', connects: 'Full video' },
+                      { text: 'YouTube Short: "POV: First satisfying door close"\n15s ASMR-style\n(Satisfying content)', connects: 'Interest playlist' }
+                    ]
+                  },
+                  {
+                    name: 'EDM',
+                    color: channelColors.edm,
+                    stickies: [
+                      { text: 'Newsletter feature\n"The handover video operators are bookmarking"\nHero image + CTA', connects: 'Awareness Hub' },
+                      { text: 'Awareness email\n"Here\'s what\'s changing in electric bus ops"\nInsight-led, industry angle', connects: 'Blog article' }
+                    ]
+                  },
+                  {
+                    name: 'PR & Events',
+                    color: channelColors.pr,
+                    stickies: [
+                      { text: 'Media release\n"VDI launches industry-first video handover program"', connects: 'Press coverage' },
+                      { text: 'Event booth loop\nSilent 60s video with captions\nFeature highlights', connects: 'QR to hub' },
+                      { text: 'Pull-up banner\n"Your drivers trained before delivery day"', connects: 'Conversation' }
+                    ]
+                  },
+                  {
+                    name: 'Website',
+                    color: channelColors.website,
+                    stickies: [
+                      { text: 'Awareness Hub Page\nLightweight, ungated\nVideo tiles + "Start here" CTA', connects: 'Interest Hub' },
+                      { text: 'Blog: "5 [Model] features your drivers will use daily"\nSEO entry point', connects: 'Interest Hub' }
+                    ]
+                  }
+                ]
+              },
+              {
+                stage: 'interest',
+                title: '2. INTEREST',
+                job: 'Help self-educate, keep engaged',
+                metrics: 'Micro-video completion, playlist progression, return visitors, email sequence completion',
+                channels: [
+                  {
+                    name: 'Micro-Videos (from master)',
+                    color: channelColors.youtube,
+                    stickies: [
+                      { text: '🚌 Bus Exterior chapters\nDoors, access points, external features\nSocial spin per chapter\nHosted: Vimeo (primary) + YouTube (SEO)', connects: 'QR sticker' },
+                      { text: '🎛️ Driver\'s Area chapters\nStartup, dashboard, controls, seating\nSocial spin per chapter\nHosted: Vimeo (primary) + YouTube (SEO)', connects: 'QR sticker' },
+                      { text: '⚙️ Systems chapters\nMedia, destination signs, safety systems\nSocial spin per chapter\nHosted: Vimeo (primary) + YouTube (SEO)', connects: 'QR sticker' },
+                      { text: '🔧 Interior Maintenance chapters\nFilters, service items, tachograph\nSocial spin per chapter\n→ Retention/service content', connects: 'Service reminder' }
+                    ]
+                  },
+                  {
+                    name: 'Website',
+                    color: channelColors.website,
+                    stickies: [
+                      { text: 'Interest Hub Page\n"Start Here" with feature tiles\nPlaylist embed + topic selector\n(Safety | Comfort | Maintenance)', connects: 'Consideration Hub' },
+                      { text: 'FAQ Page\n"What operators ask most about [Model]"\nDerived from video script + sales questions', connects: 'EDM FAQ' },
+                      { text: 'Blog: "How the 360° camera prevents the accidents you don\'t see coming"\nSEO + education', connects: 'Feature video' }
+                    ]
+                  },
+                  {
+                    name: 'Social Media',
+                    color: channelColors.social,
+                    stickies: [
+                      { text: 'LinkedIn Document Post\n"[Model] Driver Quick Reference"\nPDF carousel, 8 slides\nDownloadable', connects: 'Lead capture' },
+                      { text: 'TikTok: "Myth vs Fact: Bus Edition"\n"You have to warm up modern diesels" ❌\n(Educational debunk)', connects: 'Interest Hub' },
+                      { text: 'FB Community Prompt\n"What\'s the first thing you check on a new bus?"\n(Engagement + insight gathering)', connects: 'FAQ content' },
+                      { text: 'LinkedIn Poll\n"Biggest driver training challenge?"\na) Time b) Retention c) Consistency d) Resources', connects: 'Content ideas' }
+                    ]
+                  },
+                  {
+                    name: 'EDM',
+                    color: channelColors.edm,
+                    stickies: [
+                      { text: 'Email 1: "How it works"\nThe 5-minute daily pre-start\n→ Links to dash video', connects: 'Micro-video' },
+                      { text: 'Email 2: "Climate control your passengers notice"\nComfort features explained\n→ Links to AC video', connects: 'Micro-video' },
+                      { text: 'Email 3: "Safety features working in background"\n360° camera, braking systems\n→ Links to safety playlist', connects: 'Playlist' },
+                      { text: 'FAQ Email\n"The #1 question we get about the [Model]"\n(And the answer might surprise you)', connects: 'FAQ page' }
+                    ]
+                  }
+                ]
+              },
+              {
+                stage: 'consideration',
+                title: '3. CONSIDERATION',
+                job: 'Reduce risk, prove support depth, answer objections',
+                metrics: 'Master video watch %, time on hub, comparison page views, content forwarded to colleagues, tool completions',
+                channels: [
+                  {
+                    name: 'Core Assets',
+                    color: channelColors.youtube,
+                    stickies: [
+                      { text: '🎬 MASTER HANDOVER VIDEO\nFull 30+ min walkthrough\nChaptered, searchable\nThe authoritative source', connects: 'All consideration' },
+                      { text: '📋 Structured Playlists\n• Safety & Emergency\n• Driver Comfort\n• Daily Operations\n• Maintenance', connects: 'Hub embed' },
+                      { text: '🎤 Customer Story Mini-Doc\n[Operator] case study (3-5 min)\nProblem → Solution → Outcome', connects: 'Case study page' },
+                      { text: '🎓 Webinar Recording\n"Optimising [Model] uptime"\n45 min deep-dive\nOn-demand replay', connects: 'Gated download' }
+                    ]
+                  },
+                  {
+                    name: 'Website',
+                    color: channelColors.website,
+                    stickies: [
+                      { text: 'Consideration Hub\nFull video embed\nProof points sidebar\nTestimonial quotes\n→ Demo CTA', connects: 'Conversion page' },
+                      { text: 'Case Study Page\n[Operator] story\nScannable sections\nMetrics highlighted\nVideo embed + quote', connects: 'EDM case study' },
+                      { text: 'Comparison Page\n"[Model] vs [Competitor]"\nHonest trade-offs\nSpec table + support difference', connects: 'Sales deck' },
+                      { text: 'TCO Calculator\nInteractive tool\nInputs: fleet size, routes, fuel\nOutput: 5-year projection\n→ Triggers sales follow-up', connects: 'Lead capture' },
+                      { text: 'Comparison Page\n"Electric vs Diesel: Real numbers"\nCost, maintenance, compliance', connects: 'Technical content' }
+                    ]
+                  },
+                  {
+                    name: 'Sales Enablement',
+                    color: channelColors.sales,
+                    stickies: [
+                      { text: 'One-Page Sell Sheet (PDF)\nFeature summary\nProof points\nSupport commitment\nQR to full video', connects: 'Email attachment' },
+                      { text: '5-Slide Deck Module\n"The VDI Handover Difference"\nFor insertion into proposals\nEditable template', connects: 'Proposal' },
+                      { text: 'Talking Points Sheet\nObjection handlers:\n• "What if drivers don\'t watch?"\n• "We do our own training"\n• "How long does handover take?"', connects: 'Sales calls' },
+                      { text: 'Demo Script (2 min)\nKey features to show live\nQuestions to ask\nCTA to close', connects: 'Demo booking' },
+                      { text: 'Proposal Boilerplate\nCopy blocks for:\n• Support commitment\n• Training included\n• Compliance notes', connects: 'Proposal' }
+                    ]
+                  },
+                  {
+                    name: 'EDM',
+                    color: channelColors.edm,
+                    stickies: [
+                      { text: 'Case Study Email\n"How [Operator] onboarded 12 drivers in one week"\nProblem → Approach → Outcome\n→ CTA: See full story', connects: 'Case study page' },
+                      { text: 'Comparison Email\n"What you\'re actually getting (and what you\'re not)"\nSide-by-side handover support', connects: 'Comparison page' },
+                      { text: 'Webinar Invite\n"Live Q&A: [Model] technical deep-dive"\nDate, time, registration\nBring your hardest questions', connects: 'Webinar' }
+                    ]
+                  },
+                  {
+                    name: 'Social & PR',
+                    color: channelColors.social,
+                    stickies: [
+                      { text: 'LinkedIn Thought Leadership\n"The hidden cost of inadequate handovers"\nIndustry POV + VDI solution\n(No hard sell)', connects: 'Consideration Hub' },
+                      { text: 'Trade Publication Editorial\n"How video-based handovers reduce fleet risk"\nByline article\nLink to case study', connects: 'PR coverage' },
+                      { text: 'LinkedIn Video\n60s testimonial clip\n[Operator] quote highlight\nCTA: See full story', connects: 'Case study page' }
+                    ]
+                  }
+                ]
+              },
+              {
+                stage: 'conversion',
+                title: '4. CONVERSION',
+                job: 'Clear next step, low friction',
+                metrics: 'Form conversion rate, demo bookings, demo show rate, quote requests, time-to-conversion',
+                channels: [
+                  {
+                    name: 'Landing Pages',
+                    color: channelColors.website,
+                    stickies: [
+                      { text: 'Demo Booking Page\nHeadline: "See the [Model] handover experience"\nForm: Name, company, fleet size, date\nProof bar: ★ "Best handover in 20 years"', connects: 'Confirmation' },
+                      { text: 'Quote Request Page\nHeadline: "Get your [Model] quote"\nForm: Contact + requirements\nSupporting: Delivery timeline, what\'s included', connects: 'Sales follow-up' },
+                      { text: 'Reference Request Page\nHeadline: "Talk to operators who\'ve made the switch"\nForm: Name, what you want to learn\nLow friction connection', connects: 'Reference call' }
+                    ]
+                  },
+                  {
+                    name: 'Process Content',
+                    color: channelColors.website,
+                    stickies: [
+                      { text: '"What Happens Next" Page\nAfter form submission:\n1. Confirmation call (24h)\n2. Needs assessment\n3. Site visit/demo\n4. Proposal\n5. Order & build\n6. Handover day', connects: 'Reduces anxiety' },
+                      { text: 'Delivery Process Video (2 min)\n"From order to keys"\nTimeline, training included\nMeet your support team', connects: 'Embed on pages' },
+                      { text: '"Your Handover Day" Explainer\nWhat to expect\nWho\'ll be there\nWhat you\'ll learn\nPreview of content access', connects: 'Pre-delivery' }
+                    ]
+                  },
+                  {
+                    name: 'EDM',
+                    color: channelColors.edm,
+                    stickies: [
+                      { text: 'Demo Confirmation Email\n"Your [Model] walkthrough is booked"\nWhat to prepare\nWhat we\'ll cover\nWho you\'ll meet', connects: 'Demo' },
+                      { text: 'Pre-Demo Nurture\n"Before we meet: 3 things worth knowing"\nQuick wins for the session\nSets expectations', connects: 'Demo' },
+                      { text: 'Post-Demo Follow-up\n"Thanks for your time — here\'s what we discussed"\nRecap + next steps\nAttach: Sell sheet, quote', connects: 'Proposal' },
+                      { text: 'Sales Email Templates (×3)\nVariant A: First outreach\nVariant B: Follow-up\nVariant C: Re-engagement\nFor account managers to personalise', connects: 'CRM' }
+                    ]
+                  },
+                  {
+                    name: 'Retargeting',
+                    color: channelColors.display,
+                    stickies: [
+                      { text: 'Retargeting Ad: Proof\n"Join [X] operators who chose VDI"\nTestimonial quote\n→ Demo booking', connects: 'Conversion page' },
+                      { text: 'Retargeting Ad: Offer\n"Book a site visit this month"\nLimited availability angle\n→ Demo booking', connects: 'Conversion page' },
+                      { text: 'Retargeting Ad: Next Step\n"Ready to see it in person?"\nSimple CTA\n→ Demo booking', connects: 'Conversion page' }
+                    ]
+                  }
+                ]
+              },
+              {
+                stage: 'retention',
+                title: '5. RETENTION (Onboarding + Adoption + Advocacy)',
+                job: 'Make ownership easy, reduce support, create advocates',
+                metrics: 'Support call reduction, QR scan usage, training completion, onboarding email engagement, NPS, testimonial participation, referral rate',
+                channels: [
+                  {
+                    name: 'Onboarding Emails',
+                    color: channelColors.edm,
+                    stickies: [
+                      { text: 'Day 1: "Welcome to your [Model]"\nKey contacts\nEmergency support numbers\nLink to video hub\n"Start here" CTA', connects: 'Retention Hub' },
+                      { text: 'Day 3: "5 features to try today"\nQuick wins for drivers\nVideo links for each\nBuilds early competence', connects: 'Micro-videos' },
+                      { text: 'Day 5: "Troubleshooting 101"\nCommon questions\nInstant answers\nQR system reminder', connects: 'FAQ page' },
+                      { text: 'Week 2: "How\'s it going?"\nFeedback request\nSupport check-in\nAdditional training offer', connects: 'Support team' },
+                      { text: 'Month 1: "Feature you might have missed"\nSpotlight on 360° camera\nAdvanced tips', connects: 'Feature video' }
+                    ]
+                  },
+                  {
+                    name: 'In-Vehicle QR System',
+                    color: channelColors.website,
+                    stickies: [
+                      { text: '📍 QR: Driver door frame\n→ Door operation video\nScan = instant how-to\nReduces support calls', connects: 'Micro-video' },
+                      { text: '📍 QR: Dashboard\n→ Startup & AC video\nFirst thing drivers see\nSpeeds up day-one competence', connects: 'Micro-video' },
+                      { text: '📍 QR: Driver controls panel\n→ Full controls video\nDPF, suspension, cruise\nComplex features explained', connects: 'Micro-video' },
+                      { text: '📍 QR: AC filter access\n→ Filter cleaning video\nMaintenance enablement\nReduces service calls', connects: 'Micro-video' },
+                      { text: '📍 QR: Emergency hammer\n→ Emergency procedures\nSafety compliance\nAudit-ready', connects: 'Micro-video' }
+                    ]
+                  },
+                  {
+                    name: 'Website',
+                    color: channelColors.website,
+                    stickies: [
+                      { text: 'Retention Hub\nQR destination page\nAll micro-videos\nDownloadable checklists\nService booking link', connects: 'Service portal' },
+                      { text: 'Service Portal Integration\nMaintenance reminders\nParts ordering\nTraining module access\nSupport ticket system', connects: 'CRM' }
+                    ]
+                  },
+                  {
+                    name: 'Ongoing Engagement',
+                    color: channelColors.edm,
+                    stickies: [
+                      { text: 'Monthly: "Did you know?"\nFeature spotlight email\nAdvanced tips\nNew content alerts', connects: 'Feature videos' },
+                      { text: 'Quarterly: Maintenance Reminder\nService schedule\nHow-to video links\nParts offer if relevant', connects: 'Service portal' },
+                      { text: 'Annual: "What\'s new"\nFirmware updates\nFeature improvements\nRefresher training offer', connects: 'Training' },
+                      { text: 'Re-engagement: "Still relevant?"\nFor lapsed customers\nUpdated content offer\nNew model information', connects: 'Awareness' }
+                    ]
+                  },
+                  {
+                    name: 'Advocacy Triggers',
+                    color: channelColors.pr,
+                    stickies: [
+                      { text: 'Testimonial Request\n"Share your [Model] story"\nSimple video submission\nOr written quote form\nIncentive: Feature in newsletter', connects: '→ AWARENESS (loop)' },
+                      { text: 'Case Study Invitation\n"Can we tell your story?"\nFull mini-doc production\nMarketing collaboration', connects: '→ CONSIDERATION (loop)' },
+                      { text: 'Referral Program\n"Know someone who needs this support?"\nReferral tracking\nThank-you program', connects: '→ AWARENESS (loop)' },
+                      { text: 'Operator Spotlight\nFeature in newsletter\nLinkedIn post\nCommunity recognition', connects: 'Social proof' },
+                      { text: 'NPS Survey (90 days)\nSatisfaction score\nOpen feedback\nIdentifies advocates + issues', connects: 'Feedback loop' }
+                    ]
+                  }
+                ]
+              }
+            ].map((stage) => (
+              <div key={stage.stage} style={{ 
+                background: '#FFF', 
+                borderRadius: '12px', 
+                padding: '24px',
+                marginBottom: '24px',
+                border: `2px solid ${stageColors[stage.stage].border}`
+              }}>
+                {/* Stage Header */}
+                <div style={{ 
+                  display: 'flex', 
+                  justifyContent: 'space-between', 
+                  alignItems: 'flex-start',
+                  marginBottom: '20px',
+                  paddingBottom: '16px',
+                  borderBottom: `2px solid ${stageColors[stage.stage].bg}`
+                }}>
+                  <div>
+                    <h2 style={{ 
+                      fontSize: '20px', 
+                      fontWeight: '700', 
+                      color: stageColors[stage.stage].text,
+                      marginBottom: '4px'
+                    }}>
+                      {stage.title}
+                    </h2>
+                    <p style={{ fontSize: '14px', color: '#6B7280', margin: 0 }}>
+                      <strong>Job:</strong> {stage.job}
+                    </p>
+                  </div>
+                  <div style={{ 
+                    background: stageColors[stage.stage].bg, 
+                    padding: '10px 14px', 
+                    borderRadius: '8px',
+                    maxWidth: '300px'
+                  }}>
+                    <div style={{ fontSize: '11px', color: stageColors[stage.stage].text, fontWeight: '600', marginBottom: '4px' }}>
+                      METRICS TO TRACK
+                    </div>
+                    <div style={{ fontSize: '12px', color: stageColors[stage.stage].text }}>
+                      {stage.metrics}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Channel Rows */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                  {stage.channels.map((channel, idx) => (
+                    <div key={idx}>
+                      <div style={{ 
+                        fontSize: '13px', 
+                        fontWeight: '600', 
+                        color: channel.color,
+                        marginBottom: '10px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px'
+                      }}>
+                        <span style={{ 
+                          width: '8px', 
+                          height: '8px', 
+                          borderRadius: '50%', 
+                          background: channel.color 
+                        }} />
+                        {channel.name}
+                      </div>
+                      <div style={{ 
+                        display: 'flex', 
+                        flexWrap: 'wrap', 
+                        gap: '12px',
+                        paddingLeft: '16px'
+                      }}>
+                        {channel.stickies.map((sticky, sIdx) => (
+                          <div key={sIdx} style={{ position: 'relative' }}>
+                            <Sticky color={stageColors[stage.stage].bg} accent={channel.color}>
+                              <div style={{ whiteSpace: 'pre-line' }}>{sticky.text}</div>
+                              {sticky.connects && (
+                                <div style={{ 
+                                  marginTop: '8px', 
+                                  paddingTop: '8px', 
+                                  borderTop: '1px dashed rgba(0,0,0,0.1)',
+                                  fontSize: '10px',
+                                  color: '#6B7280'
+                                }}>
+                                  → {sticky.connects}
+                                </div>
+                              )}
+                            </Sticky>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            {/* Advocacy Loop Indicator */}
+            <div style={{ 
+              background: 'linear-gradient(135deg, #FCE7F3, #DBEAFE)', 
+              borderRadius: '12px', 
+              padding: '20px',
+              textAlign: 'center',
+              border: '2px dashed #EC4899'
+            }}>
+              <div style={{ fontSize: '24px', marginBottom: '8px' }}>↻</div>
+              <div style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>
+                ADVOCACY LOOPS BACK TO AWARENESS
+              </div>
+              <div style={{ fontSize: '12px', color: '#6B7280' }}>
+                Testimonials, case studies, and referrals become awareness content for new prospects
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TRACKING VIEW */}
+        {activeView === 'tracking' && (
+          <div>
+            {/* Metrics Dashboard */}
+            <div style={{ 
+              background: '#FFF', 
+              borderRadius: '12px', 
+              padding: '24px',
+              marginBottom: '24px',
+              border: '2px solid #E5E7EB'
+            }}>
+              <SectionHeader 
+                title="METRICS BY STAGE" 
+                color="#1E293B"
+                subtitle="What to track at each stage to confirm the model is working"
+              />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '16px' }}>
+                {[
+                  { stage: 'Awareness', color: stageColors.awareness, metrics: [
+                    { name: 'CTR', target: '>0.5%', source: 'Ad platforms' },
+                    { name: 'Video view rate', target: '>25%', source: 'YouTube, social' },
+                    { name: 'Cost per view', target: '<$0.05', source: 'Ad platforms' },
+                    { name: 'Share/save rate', target: 'Benchmark', source: 'Social analytics' },
+                    { name: 'New followers', target: '+X/month', source: 'Social analytics' }
+                  ]},
+                  { stage: 'Interest', color: stageColors.interest, metrics: [
+                    { name: 'Micro-video completion', target: '>60%', source: 'YouTube, Wistia' },
+                    { name: 'Playlist progression', target: '>2 videos', source: 'YouTube' },
+                    { name: 'Return visitors', target: '>20%', source: 'GA4' },
+                    { name: 'Email sequence completion', target: '>40%', source: 'Email platform' },
+                    { name: 'Time on hub page', target: '>2 min', source: 'GA4' }
+                  ]},
+                  { stage: 'Consideration', color: stageColors.consideration, metrics: [
+                    { name: 'Master video watch %', target: '>50%', source: 'YouTube, Wistia' },
+                    { name: 'Time on hub', target: '>4 min', source: 'GA4' },
+                    { name: 'Comparison page views', target: 'Track', source: 'GA4' },
+                    { name: 'Tool completions', target: 'Track', source: 'GA4 events' },
+                    { name: 'Content forwarded', target: 'Track', source: 'Email platform' },
+                    { name: 'Sales-assisted views', target: 'Track', source: 'CRM notes' }
+                  ]},
+                  { stage: 'Conversion', color: stageColors.conversion, metrics: [
+                    { name: 'Form conversion rate', target: '>3%', source: 'GA4, CRM' },
+                    { name: 'Demo bookings', target: 'X/month', source: 'CRM' },
+                    { name: 'Demo show rate', target: '>80%', source: 'CRM' },
+                    { name: 'Quote requests', target: 'X/month', source: 'CRM' },
+                    { name: 'Time-to-conversion', target: '<X days', source: 'CRM' },
+                    { name: 'Lead quality score', target: 'Track', source: 'CRM' }
+                  ]},
+                  { stage: 'Retention', color: stageColors.retention, metrics: [
+                    { name: 'Support call reduction', target: '-30%', source: 'Support system' },
+                    { name: 'QR scan usage', target: 'X/vehicle', source: 'QR platform' },
+                    { name: 'Training completion', target: '>80%', source: 'LMS or tracking' },
+                    { name: 'Time-to-competence', target: '<X days', source: 'Survey' },
+                    { name: 'Onboarding email engagement', target: '>50% open', source: 'Email platform' },
+                    { name: 'NPS (90 day)', target: '>50', source: 'Survey' },
+                    { name: 'Testimonial participation', target: 'X/quarter', source: 'Manual tracking' },
+                    { name: 'Referral rate', target: 'Track', source: 'CRM' }
+                  ]}
+                ].map((stage, idx) => (
+                  <div key={idx} style={{ 
+                    background: stage.color.bg, 
+                    borderRadius: '8px', 
+                    padding: '14px',
+                    border: `1px solid ${stage.color.border}`
+                  }}>
+                    <div style={{ 
+                      fontWeight: '700', 
+                      fontSize: '13px', 
+                      color: stage.color.text,
+                      marginBottom: '12px'
+                    }}>
+                      {stage.stage}
+                    </div>
+                    {stage.metrics.map((metric, mIdx) => (
+                      <div key={mIdx} style={{ 
+                        fontSize: '11px', 
+                        marginBottom: '8px',
+                        paddingBottom: '8px',
+                        borderBottom: '1px solid rgba(0,0,0,0.05)'
+                      }}>
+                        <div style={{ fontWeight: '600', color: '#1F2937' }}>{metric.name}</div>
+                        <div style={{ color: '#6B7280', display: 'flex', justifyContent: 'space-between' }}>
+                          <span>Target: {metric.target}</span>
+                        </div>
+                        <div style={{ color: '#9CA3AF', fontSize: '10px' }}>Source: {metric.source}</div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Proof Point Capture System */}
+            <div style={{ 
+              background: '#FFF', 
+              borderRadius: '12px', 
+              padding: '24px',
+              marginBottom: '24px',
+              border: '2px solid #10B981'
+            }}>
+              <SectionHeader 
+                title="PROOF POINT CAPTURE SYSTEM" 
+                color="#10B981"
+                subtitle="These claims need real data — here's how to systematically collect them"
+              />
+              
+              <div style={{ 
+                background: '#FEF3C7', 
+                padding: '14px', 
+                borderRadius: '8px', 
+                marginBottom: '20px',
+                border: '1px solid #F59E0B'
+              }}>
+                <div style={{ fontSize: '13px', color: '#92400E' }}>
+                  <strong>⚠️ Important:</strong> Proof points like "40% faster training" or "67% fewer support calls" are currently placeholders. 
+                  They represent the <em>type</em> of claims you should make, but they must be backed by real data you systematically capture.
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
+                {[
+                  { 
+                    category: 'Training & Competence',
+                    points: [
+                      { claim: 'Training time reduction', capture: 'Post-delivery survey: "How long until drivers felt confident?"', when: '30 days post-handover', owner: 'Customer Success' },
+                      { claim: 'Time-to-competence', capture: 'Driver self-assessment or manager sign-off', when: '2 weeks post-handover', owner: 'Customer Success' },
+                      { claim: 'Training completion rate', capture: 'Track video views, QR scans, checklist completions', when: 'Ongoing', owner: 'Marketing' }
+                    ]
+                  },
+                  { 
+                    category: 'Support & Efficiency',
+                    points: [
+                      { claim: 'Support call reduction', capture: 'Compare "how do I" call volume before/after QR system', when: 'Quarterly review', owner: 'Support' },
+                      { claim: 'QR scan frequency', capture: 'QR platform analytics per vehicle/feature', when: 'Monthly', owner: 'Marketing' },
+                      { claim: 'Self-service resolution', capture: 'Track issues resolved via video vs escalated', when: 'Ongoing', owner: 'Support' }
+                    ]
+                  },
+                  { 
+                    category: 'Safety & Compliance',
+                    points: [
+                      { claim: 'Handover-related incidents', capture: 'Incident reports linked to training gaps', when: 'Ongoing (target: zero)', owner: 'Safety/Ops' },
+                      { claim: 'Audit readiness', capture: 'Customer feedback on compliance prep', when: 'Post-audit', owner: 'Customer Success' },
+                      { claim: 'Emergency procedure awareness', capture: 'Quiz or assessment completion', when: '30 days post-handover', owner: 'Training' }
+                    ]
+                  },
+                  { 
+                    category: 'Satisfaction & Advocacy',
+                    points: [
+                      { claim: 'NPS score', capture: 'Structured survey at 90 days', when: '90 days post-delivery', owner: 'Customer Success' },
+                      { claim: 'Testimonial participation', capture: 'Track requests sent vs received', when: '90+ days', owner: 'Marketing' },
+                      { claim: 'Referral rate', capture: 'CRM tracking of referral source', when: 'At lead creation', owner: 'Sales' },
+                      { claim: 'Satisfaction quotes', capture: 'Structured interview or open survey response', when: '90 days', owner: 'Marketing' }
+                    ]
+                  },
+                  { 
+                    category: 'Operational & TCO',
+                    points: [
+                      { claim: 'Uptime improvement', capture: 'Service records, telematics data comparison', when: '6 and 12 month reviews', owner: 'Service' },
+                      { claim: 'Maintenance cost reduction', capture: 'Compare service costs to benchmark', when: 'Annual review', owner: 'Service' },
+                      { claim: 'TCO accuracy', capture: 'Compare projections to actual costs', when: '12 months', owner: 'Finance/Service' }
+                    ]
+                  },
+                  { 
+                    category: 'Content Performance',
+                    points: [
+                      { claim: 'Most effective hooks', capture: 'A/B test ad headlines, track CTR', when: 'Monthly review', owner: 'Marketing' },
+                      { claim: 'Best-performing videos', capture: 'Completion rates by video', when: 'Monthly review', owner: 'Marketing' },
+                      { claim: 'Content-to-conversion attribution', capture: 'Track content consumed before conversion', when: 'At conversion', owner: 'Marketing' }
+                    ]
+                  }
+                ].map((category, idx) => (
+                  <div key={idx} style={{ 
+                    background: '#F8FAFC', 
+                    borderRadius: '8px', 
+                    padding: '16px',
+                    border: '1px solid #E5E7EB'
+                  }}>
+                    <div style={{ 
+                      fontWeight: '700', 
+                      fontSize: '14px', 
+                      color: '#1E293B',
+                      marginBottom: '12px'
+                    }}>
+                      {category.category}
+                    </div>
+                    {category.points.map((point, pIdx) => (
+                      <div key={pIdx} style={{ 
+                        fontSize: '12px', 
+                        marginBottom: '12px',
+                        paddingBottom: '12px',
+                        borderBottom: '1px solid #E5E7EB'
+                      }}>
+                        <div style={{ fontWeight: '600', color: '#10B981', marginBottom: '4px' }}>
+                          {point.claim}
+                        </div>
+                        <div style={{ color: '#1F2937', marginBottom: '2px' }}>
+                          <strong>How:</strong> {point.capture}
+                        </div>
+                        <div style={{ color: '#6B7280', display: 'flex', justifyContent: 'space-between' }}>
+                          <span><strong>When:</strong> {point.when}</span>
+                          <span><strong>Owner:</strong> {point.owner}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Feedback Loops */}
+            <div style={{ 
+              background: '#FFF', 
+              borderRadius: '12px', 
+              padding: '24px',
+              border: '2px solid #8B5CF6'
+            }}>
+              <SectionHeader 
+                title="FEEDBACK LOOPS" 
+                color="#8B5CF6"
+                subtitle="Metrics tell you IF it's working. These tell you WHAT to fix."
+              />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+                {[
+                  { 
+                    name: 'Content Performance Review', 
+                    frequency: 'Monthly',
+                    questions: ['Which hooks got highest CTR?', 'Which videos have best completion?', 'What content is being shared?'],
+                    action: 'Double down on what works, retire what doesn\'t'
+                  },
+                  { 
+                    name: 'Sales Feedback Loop', 
+                    frequency: 'Bi-weekly',
+                    questions: ['What objections are you still hearing?', 'What questions can\'t you answer?', 'What content do you wish existed?'],
+                    action: 'Create missing content, refine messaging'
+                  },
+                  { 
+                    name: 'Support Ticket Analysis', 
+                    frequency: 'Monthly',
+                    questions: ['What are drivers still calling about?', 'Which features cause confusion?', 'Where are QR codes not being used?'],
+                    action: 'Next micro-video or QR placement'
+                  },
+                  { 
+                    name: 'Customer Interviews', 
+                    frequency: 'Quarterly (2-3 calls)',
+                    questions: ['What was your handover experience like?', 'What would have helped more?', 'Would you recommend us? Why?'],
+                    action: 'Proof points, testimonials, improvement ideas'
+                  }
+                ].map((loop, idx) => (
+                  <div key={idx} style={{ 
+                    background: '#EDE9FE', 
+                    borderRadius: '8px', 
+                    padding: '16px',
+                    border: '1px solid #8B5CF6'
+                  }}>
+                    <div style={{ fontWeight: '700', fontSize: '14px', color: '#5B21B6', marginBottom: '4px' }}>
+                      {loop.name}
+                    </div>
+                    <div style={{ fontSize: '11px', color: '#7C3AED', marginBottom: '12px' }}>
+                      {loop.frequency}
+                    </div>
+                    <div style={{ fontSize: '12px', color: '#1F2937', marginBottom: '12px' }}>
+                      <strong>Ask:</strong>
+                      <ul style={{ margin: '4px 0 0 16px', padding: 0 }}>
+                        {loop.questions.map((q, qIdx) => (
+                          <li key={qIdx} style={{ marginBottom: '2px' }}>{q}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div style={{ fontSize: '11px', color: '#059669', fontWeight: '600' }}>
+                      → {loop.action}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* REPURPOSE PACK VIEW */}
+        {activeView === 'repurpose' && (
+          <div>
+            <div style={{ 
+              background: '#FFF', 
+              borderRadius: '12px', 
+              padding: '24px',
+              marginBottom: '24px',
+              border: '2px solid #E5E7EB'
+            }}>
+              <SectionHeader 
+                title="STANDARD REPURPOSE PACK" 
+                color="#1E293B"
+                subtitle="Generate these outputs from EVERY core asset (Handover, Testimonial, ZEB Education, Technical, Service Stories)"
+              />
+              
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+                {/* Text Assets */}
+                <div style={{ background: '#F8FAFC', borderRadius: '8px', padding: '16px' }}>
+                  <div style={{ fontWeight: '700', fontSize: '14px', color: '#1E293B', marginBottom: '12px' }}>
+                    ✍️ Text Assets
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <Sticky small color="#DBEAFE">
+                      <strong>6-10 Short Hooks</strong><br/>
+                      One-liners for ads, social, email subjects<br/>
+                      <em>E.g., "The button 99% of drivers forget"</em>
+                    </Sticky>
+                    <Sticky small color="#DBEAFE">
+                      <strong>3 Value Propositions</strong><br/>
+                      Different angles for different audiences<br/>
+                      <em>Safety | Efficiency | Support</em>
+                    </Sticky>
+                    <Sticky small color="#DBEAFE">
+                      <strong>10 FAQs + Answers</strong><br/>
+                      Objections handled<br/>
+                      <em>From video script + sales questions</em>
+                    </Sticky>
+                    <Sticky small color="#DBEAFE">
+                      <strong>10 Pull Quotes</strong><br/>
+                      Shareable soundbites<br/>
+                      <em>For social, slides, case studies</em>
+                    </Sticky>
+                    <Sticky small color="#DBEAFE">
+                      <strong>5 Proof Points</strong><br/>
+                      Metrics, outcomes, stats<br/>
+                      <em>Requires capture system!</em>
+                    </Sticky>
+                  </div>
+                </div>
+
+                {/* Visual Assets */}
+                <div style={{ background: '#F8FAFC', borderRadius: '8px', padding: '16px' }}>
+                  <div style={{ fontWeight: '700', fontSize: '14px', color: '#1E293B', marginBottom: '12px' }}>
+                    🖼️ Visual Assets
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <Sticky small color="#D1FAE5">
+                      <strong>1 Hero Image</strong><br/>
+                      High-res, versatile composition<br/>
+                      <em>For landing pages, feature images</em>
+                    </Sticky>
+                    <Sticky small color="#D1FAE5">
+                      <strong>6 Supporting Images</strong><br/>
+                      Pre-cropped for each channel:<br/>
+                      <em>• 1:1 (Instagram, LinkedIn)<br/>
+                      • 16:9 (YouTube, blog)<br/>
+                      • 9:16 (Stories, Reels)<br/>
+                      • 4:5 (Facebook feed)<br/>
+                      • 2:1 (Twitter/X)<br/>
+                      • Banner (email header)</em>
+                    </Sticky>
+                    <Sticky small color="#D1FAE5">
+                      <strong>Thumbnail Set</strong><br/>
+                      For each micro-video<br/>
+                      <em>Consistent style, readable text</em>
+                    </Sticky>
+                  </div>
+                </div>
+
+                {/* Video Assets */}
+                <div style={{ background: '#F8FAFC', borderRadius: '8px', padding: '16px' }}>
+                  <div style={{ fontWeight: '700', fontSize: '14px', color: '#1E293B', marginBottom: '12px' }}>
+                    🎬 Video Assets
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <Sticky small color="#FCE7F3">
+                      <strong>15-Second Cut</strong><br/>
+                      Single feature highlight<br/>
+                      <em>TikTok, Reels, Stories, pre-roll</em>
+                    </Sticky>
+                    <Sticky small color="#FCE7F3">
+                      <strong>30-Second Cut</strong><br/>
+                      Problem → feature → outcome<br/>
+                      <em>Social feed, paid social</em>
+                    </Sticky>
+                    <Sticky small color="#FCE7F3">
+                      <strong>60-90 Second Cut</strong><br/>
+                      Fuller story, multiple features<br/>
+                      <em>YouTube, LinkedIn, website embed</em>
+                    </Sticky>
+                    <Sticky small color="#FCE7F3">
+                      <strong>Vertical Versions</strong><br/>
+                      9:16 crops of above<br/>
+                      <em>Stories, Reels, TikTok, Shorts</em>
+                    </Sticky>
+                    <Sticky small color="#FCE7F3">
+                      <strong>Silent + Captions</strong><br/>
+                      Auto-play friendly versions<br/>
+                      <em>Feed, booth loops, muted viewing</em>
+                    </Sticky>
+                  </div>
+                </div>
+              </div>
+
+              {/* Process Note */}
+              <div style={{ 
+                marginTop: '20px', 
+                padding: '16px', 
+                background: '#FEF3C7', 
+                borderRadius: '8px',
+                border: '1px solid #F59E0B'
+              }}>
+                <div style={{ fontWeight: '700', fontSize: '14px', color: '#92400E', marginBottom: '8px' }}>
+                  📋 Production Process
+                </div>
+                <div style={{ fontSize: '13px', color: '#92400E' }}>
+                  <strong>Before filming:</strong> Plan for repurpose pack — shoot extra B-roll, capture multiple takes for different lengths, record vertical and horizontal.<br/>
+                  <strong>During edit:</strong> Create master first, then systematically cut variants. Export all image frames at max quality.<br/>
+                  <strong>After publish:</strong> Schedule all derived content across channels with appropriate copy variants.
+                </div>
+              </div>
+            </div>
+
+            {/* Model-Specific Repurpose Example */}
+            <div style={{ 
+              background: '#FFF', 
+              borderRadius: '12px', 
+              padding: '24px',
+              border: '2px solid #3B82F6'
+            }}>
+              <SectionHeader 
+                title="[MODEL] HANDOVER REPURPOSE PACK"
+                color="#3B82F6"
+                subtitle="Replicate per model — specific outputs from each master handover video (Vimeo + YouTube)"
+              />
+              
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                <div>
+                  <div style={{ fontWeight: '600', fontSize: '13px', color: '#1E40AF', marginBottom: '12px' }}>
+                    Hooks (ready to use)
+                  </div>
+                  {[
+                    '"The button 99% of new drivers forget exists"',
+                    '"Why this $2 valve could save your depot $10K"',
+                    '"POV: Your first satisfying door close on a [Model]"',
+                    '"The safety feature that watches your blind spots for you"',
+                    '"3 things hiding in your driver\'s armrest"',
+                    '"The switch you should NEVER touch (and the one you should)"',
+                    '"The hill hold that actually holds"',
+                    '"Day 1 vs Day 100 driving a [Model]"'
+                  ].map((hook, idx) => (
+                    <div key={idx} style={{ 
+                      padding: '8px 12px', 
+                      background: '#DBEAFE', 
+                      borderRadius: '6px',
+                      marginBottom: '6px',
+                      fontSize: '12px',
+                      color: '#1E40AF',
+                      fontStyle: 'italic'
+                    }}>
+                      {hook}
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <div style={{ fontWeight: '600', fontSize: '13px', color: '#1E40AF', marginBottom: '12px' }}>
+                    Micro-Video Categories (per model)
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                    {[
+                      { name: 'Bus Exterior', desc: 'Doors, access, panels' },
+                      { name: 'Driver\'s Area', desc: 'Startup, dash, controls' },
+                      { name: 'Systems', desc: 'Media, signs, safety' },
+                      { name: 'Interior Maintenance', desc: 'Filters, service items' }
+                    ].map((category, idx) => (
+                      <div key={idx} style={{
+                        padding: '8px 10px',
+                        background: '#F8FAFC',
+                        borderRadius: '4px',
+                        fontSize: '11px',
+                        border: '1px solid #E5E7EB'
+                      }}>
+                        <div style={{ fontWeight: '600' }}>{category.name}</div>
+                        <div style={{ color: '#6B7280' }}>{category.desc}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+
+    ReactDOM.render(<CampaignUniverse />, document.getElementById('root'));
+  </script>
+</body>
+</html>
